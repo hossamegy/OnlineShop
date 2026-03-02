@@ -1,8 +1,6 @@
 ﻿using OnlineShop.Core.Entities.Carts;
-using OnlineShop.Core.Entities.Products;
 using OnlineShop.Core.Interfaces.Repository;
 using OnlineShop.Core.Interfaces.Services;
-using OnlineShop.Infrastructure.Persistance;
 
 namespace OnlineShop.Services
 {
@@ -20,7 +18,6 @@ namespace OnlineShop.Services
 
         public async ValueTask<Cart> AddItemToUserCartAsync(int userID, int productId, int quantity)
         {
-            // ✅ Validate product exists before adding
             var product = await _productRepository.GetProductByIdAsync(productId)
                 ?? throw new Exception($"Product {productId} not found");
 

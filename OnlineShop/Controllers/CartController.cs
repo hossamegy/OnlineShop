@@ -25,7 +25,6 @@ namespace OnlineShop.Controllers
         [HttpGet("User/Get/{userId}")]
         public async ValueTask<IActionResult> GetCartByUserIdAsync(int userId)
         {
-            // ✅ Returns cart with full product details inside each CartItem
             var cart = await _cartService.GetCartByUserIdAsync(userId);
             return Ok(ApiResponse.Success(cart));
         }

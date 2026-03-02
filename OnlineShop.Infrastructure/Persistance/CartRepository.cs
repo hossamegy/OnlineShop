@@ -1,6 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using OnlineShop.Core.Entities.Carts;
-using OnlineShop.Core.Entities.Products;
 using OnlineShop.Core.Interfaces.Repository;
 using OnlineShop.Infrastructure.Persistance.Data;
 
@@ -55,8 +54,8 @@ namespace OnlineShop.Infrastructure.Persistance
         {
             var userCart = await _entity
                 .Include(cart => cart.CartItems)
-                    .ThenInclude(item => item.Product)          // ✅ loads product data
-                        .ThenInclude(p => p.ProductImages)      // ✅ loads product images too
+                    .ThenInclude(item => item.Product)          
+                        .ThenInclude(p => p.ProductImages)  
                 .FirstOrDefaultAsync(cart => cart.UserID == userId);
 
             return userCart;
